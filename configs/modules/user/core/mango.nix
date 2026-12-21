@@ -64,7 +64,7 @@
         "SUPER,TAB,spawn,hyprshot -m region"
         "SUPER,L,spawn,hyprlock"
         "SUPER,D,spawn,hyprwhspr-dictate"
-      ]
+      ];
 
       mousebind = [
         "SUPER,btn_left,moveresize,curmove"
