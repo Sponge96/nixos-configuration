@@ -19,6 +19,11 @@
     mango = {
       url = "github:mangowm/mango";
     };
+
+    hyprwhspr = {
+      url = "github:goodroot/hyprwhspr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -47,6 +52,7 @@
           ./configs/${profile}/configuration.nix
           inputs.home-manager.nixosModules.default
           inputs.mango.nixosModules.mango
+          inputs.hyprwhspr.nixosModules.default
         ];
       };
     };
