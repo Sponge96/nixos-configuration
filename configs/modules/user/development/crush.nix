@@ -6,6 +6,10 @@
   programs.crush = {
     enable = true;
     settings = {
+      options.attribution = {
+        generated_with = false;
+        trailer_style = "none";
+      };
       lsp = {
         gopls = {
           command = "${pkgs.gopls}/bin/gopls";
