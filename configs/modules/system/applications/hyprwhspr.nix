@@ -40,6 +40,21 @@ let
       hyprwhspr record start >/dev/null 2>&1
     fi
   '';
+
+  hyprwhspr-save-transcript = pkgs.writeShellScriptBin "hyprwhspr-save-transcript" ''
+    set -u
+
+    text="$(cat)"
+    [ -n "$text" ] || exit 0
+
+    data_dir="/home/sponge/Transcriptions"
+    mkdir -p "$data_dir"
+    log_file="$data_dir/transcripts-$(date +%d-%m-%y).log"
+    {
+      printf '\n[%s]\n' "$(date +%d-%m-%yT%T%z)"
+      printf '%s\n' "$text"
+    } >> "$log_file"
+  '';
 in
 {
   services.hyprwhspr = {
@@ -50,5 +65,8 @@ in
   # Started on demand by the Mango keybinding instead of at login.
   systemd.user.services.hyprwhspr.wantedBy = lib.mkForce [ ];
 
-  environment.systemPackages = [ hyprwhspr-dictate ];
+  environment.systemPackages = [
+    hyprwhspr-dictate
+    hyprwhspr-save-transcript
+  ];
 }
