@@ -16,6 +16,8 @@
     # JS / HTML
     typescript-language-server
     prettier
+    # Spellcheck
+    harper
   ];
 
   programs.helix = {
@@ -72,6 +74,11 @@
         language-servers = [ "typescript-language-server" ];
       }
       {
+        name = "markdown";
+        soft-wrap.enable = true;
+        language-servers = [ "harper-ls" ];
+      }
+      {
         name = "html";
         auto-format = true;
         formatter.command = "prettier";
@@ -85,6 +92,10 @@
     languages.language-server."powershell-editor-services" = {
       command = "powershell-editor-services";
       args = [ "start" ];
+    };
+    languages.language-server."harper-ls" = {
+      command = "harper-ls";
+      args = [ "--stdio" ];
     };
   };
 }
